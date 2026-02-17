@@ -1,0 +1,519 @@
+:root {
+  --font-typewriter: "Special Elite", monospace;
+  --font-terminal: "DM Mono", monospace;
+  --font-midcentury: "Josefin Sans", sans-serif;
+  
+  --color-paper-bg: #f4f1ea;
+  --color-paper-ink: #2a2a2a;
+  --color-paper-accent: #8b0000;
+  
+  --color-crt-bg: #0d1117;
+  --color-crt-text: #39ff14;
+  --color-crt-dim: #1b4f15;
+  --color-crt-alert: #ff3333;
+}
+
+html, body, #root {
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  background-color: #000;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+/* Effects */
+.scanlines {
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0),
+    rgba(255,255,255,0) 50%,
+    rgba(0,0,0,0.2) 50%,
+    rgba(0,0,0,0.2)
+  );
+  background-size: 100% 4px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0.6;
+}
+
+.crt-flicker {
+  animation: flicker 0.15s infinite;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.97; }
+  50% { opacity: 1; }
+  100% { opacity: 0.98; }
+}
+
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  opacity: 0.4;
+}
+
+/* --- SPATIAL / HALLUCINATION ANIMATIONS --- */
+
+@keyframes hallucination-fade-in {
+  0% { opacity: 0; transform: translateX(-4px); }
+  30% { opacity: 0.9; }
+  100% { opacity: 0.6; transform: translateX(0); }
+}
+
+.hallucination-fade {
+  animation: hallucination-fade-in 1.5s ease-out forwards;
+}
+
+/* --- TRIPPINESS ANIMATIONS --- */
+
+@keyframes breathe {
+  0% { filter: saturate(100%); transform: scale(1); }
+  50% { filter: saturate(130%) brightness(110%); transform: scale(1.002); }
+  100% { filter: saturate(100%); transform: scale(1); }
+}
+
+@keyframes chromatic-sway {
+  0% { text-shadow: 1px 0 red, -1px 0 blue; transform: rotate(0deg); }
+  25% { text-shadow: -1px 0 red, 1px 0 blue; transform: rotate(0.3deg); }
+  75% { text-shadow: 1px 0 red, -1px 0 blue; transform: rotate(-0.3deg); }
+  100% { text-shadow: 1px 0 red, -1px 0 blue; transform: rotate(0deg); }
+}
+
+@keyframes rainbow-shift {
+  0% { filter: hue-rotate(0deg) contrast(100%); }
+  50% { filter: hue-rotate(180deg) contrast(150%) invert(10%); }
+  100% { filter: hue-rotate(360deg) contrast(100%); }
+}
+
+.trip-low {
+  animation: breathe 6s ease-in-out infinite;
+}
+
+.trip-med {
+  animation: chromatic-sway 4s ease-in-out infinite;
+}
+
+.trip-high {
+  animation: rainbow-shift 10s linear infinite;
+}
+
+/* --- DOOR TRANSITION --- */
+
+@keyframes door-fade-out {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes door-fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.door-transition-out {
+  animation: door-fade-out 0.3s ease-in forwards;
+}
+
+.door-transition-in {
+  animation: door-fade-in 0.4s ease-out forwards;
+}
+
+/* --- AMBIENT MAP ANIMATIONS --- */
+
+@keyframes smoke-rise {
+  0% { transform: translateY(0) scale(1); opacity: 0.4; }
+  100% { transform: translateY(-30px) scale(1.6); opacity: 0; }
+}
+
+.animate-smoke {
+  animation: smoke-rise 4s ease-out infinite;
+}
+
+@keyframes neon-jukebox-flicker {
+  0%, 100% { opacity: 1; }
+  30% { opacity: 1; }
+  32% { opacity: 0.2; }
+  34% { opacity: 1; }
+  70% { opacity: 1; }
+  71% { opacity: 0.3; }
+  73% { opacity: 1; }
+}
+
+.animate-neon-jukebox {
+  animation: neon-jukebox-flicker 3s ease-in-out infinite;
+}
+
+@keyframes lamp-flicker {
+  0%, 100% { opacity: 1; }
+  93% { opacity: 1; }
+  94% { opacity: 0.65; }
+  96% { opacity: 1; }
+}
+
+.animate-lamp-flicker {
+  animation: lamp-flicker 8s ease-in-out infinite;
+}
+
+/* --- SPRITE ANIMATIONS --- */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes sway {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(2deg); }
+  75% { transform: rotate(-2deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.animate-float {
+  animation: float 2s ease-in-out infinite;
+}
+
+.animate-sway {
+  animation: sway 4s ease-in-out infinite;
+}
+
+/* --- DRIVING SCENE ANIMATIONS --- */
+
+@keyframes road-scroll {
+  0% { background-position: center 0; }
+  100% { background-position: center 200px; }
+}
+
+@keyframes road-line-scroll {
+  0% { transform: perspective(400px) rotateX(60deg) translateY(-100%); }
+  100% { transform: perspective(400px) rotateX(60deg) translateY(100%); }
+}
+
+@keyframes light-drift-left {
+  0% { transform: translateY(-20px) translateX(30px) scale(0.3); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 0.8; }
+  100% { transform: translateY(400px) translateX(-60px) scale(1.5); opacity: 0; }
+}
+
+@keyframes light-drift-right {
+  0% { transform: translateY(-20px) translateX(-30px) scale(0.3); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 0.8; }
+  100% { transform: translateY(400px) translateX(60px) scale(1.5); opacity: 0; }
+}
+
+@keyframes streetlamp-pass {
+  0% { transform: translateY(-100%) scale(0.5); opacity: 0; }
+  10% { opacity: 1; }
+  80% { opacity: 0.6; }
+  100% { transform: translateY(600%) scale(2); opacity: 0; }
+}
+
+@keyframes rain-fall {
+  0% { transform: translateY(-100%) translateX(0); }
+  100% { transform: translateY(100vh) translateX(-30px); }
+}
+
+@keyframes headlight-sweep {
+  0% { opacity: 0; transform: translateX(-100%) scaleX(0.5); }
+  40% { opacity: 0; }
+  50% { opacity: 0.9; transform: translateX(0%) scaleX(1.2); }
+  60% { opacity: 0; }
+  100% { opacity: 0; transform: translateX(100%) scaleX(0.5); }
+}
+
+@keyframes car-rock {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-3px) rotate(-0.5deg); }
+  50% { transform: translateX(1px) rotate(0.2deg); }
+  80% { transform: translateX(3px) rotate(0.5deg); }
+}
+
+@keyframes dash-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 0.9; }
+}
+
+@keyframes reflection-shimmer {
+  0% { opacity: 0.15; transform: scaleY(1); }
+  50% { opacity: 0.3; transform: scaleY(1.05); }
+  100% { opacity: 0.15; transform: scaleY(1); }
+}
+
+@keyframes neon-flicker {
+  0%, 100% { opacity: 0.8; }
+  5% { opacity: 0.2; }
+  10% { opacity: 0.9; }
+  50% { opacity: 0.7; }
+  55% { opacity: 0.3; }
+  60% { opacity: 0.8; }
+}
+
+/* Driver hand animations — subtle grip adjustments on steering wheel */
+.driving-hand-right {
+  transform-origin: 142px 152px;
+  animation: hand-grip-right 4s ease-in-out infinite;
+}
+.driving-hand-left {
+  transform-origin: 116px 182px;
+  animation: hand-grip-left 5s ease-in-out infinite;
+}
+
+@keyframes hand-grip-right {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(-3deg) translateY(-1px); }
+  50% { transform: rotate(1deg) translateY(0.5px); }
+  75% { transform: rotate(-1deg) translateY(-0.5px); }
+}
+
+@keyframes hand-grip-left {
+  0%, 100% { transform: rotate(0deg) translateX(0); }
+  30% { transform: rotate(2deg) translateX(0.5px); }
+  60% { transform: rotate(-2deg) translateX(-0.5px); }
+  80% { transform: rotate(1deg) translateX(0.3px); }
+}
+
+.driving-scene {
+  animation: car-rock 3s ease-in-out infinite;
+}
+
+.driving-road-lines {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 30px,
+    rgba(200, 180, 100, 0.5) 30px,
+    rgba(200, 180, 100, 0.5) 60px
+  );
+  animation: road-scroll 0.8s linear infinite;
+}
+
+.driving-road-lines-svg {
+  stroke-dasharray: 6 6;
+  animation: road-dash-scroll 0.6s linear infinite;
+}
+
+@keyframes road-dash-scroll {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -12; }
+}
+
+.driving-rain-drop {
+  position: absolute;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(180, 200, 255, 0.3));
+  animation: rain-fall linear infinite;
+}
+
+.driving-headlight {
+  animation: headlight-sweep 8s ease-in-out infinite;
+}
+
+.driving-dash-glow {
+  animation: dash-glow 3s ease-in-out infinite;
+}
+
+.driving-neon-flicker {
+  animation: neon-flicker 4s ease-in-out infinite;
+}
+
+/* --- DECLASSIFIED DOCUMENT STYLES --- */
+
+.doc-aged-paper {
+  background-color: #f5f0e1;
+  background-image:
+    radial-gradient(ellipse at 20% 80%, rgba(139, 119, 80, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(139, 119, 80, 0.05) 0%, transparent 50%);
+  position: relative;
+}
+
+.doc-aged-paper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.06'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.5;
+}
+
+.doc-coffee-stain {
+  position: absolute;
+  width: 80px;
+  height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center,
+    rgba(139, 100, 50, 0.12) 0%,
+    rgba(139, 100, 50, 0.06) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.doc-redaction-bar {
+  background-color: #111;
+  color: transparent;
+  padding: 0 4px;
+  margin: 0 1px;
+  display: inline;
+  position: relative;
+  user-select: none;
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+.doc-redaction-bar.partially-revealed {
+  background-color: rgba(17, 17, 17, 0.55);
+  color: rgba(60, 50, 40, 0.7);
+}
+
+.doc-redaction-bar.fully-revealed {
+  background-color: transparent;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(139, 0, 0, 0.3);
+}
+
+.doc-stamp {
+  position: absolute;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(180, 20, 20, 0.35);
+  border: 3px solid rgba(180, 20, 20, 0.35);
+  padding: 4px 16px;
+  border-radius: 4px;
+  transform: rotate(-12deg);
+  pointer-events: none;
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.doc-fold-crease {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(139, 119, 80, 0.15) 20%,
+    rgba(139, 119, 80, 0.25) 50%,
+    rgba(139, 119, 80, 0.15) 80%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+
+.doc-declassified-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-30deg);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 4rem;
+  font-weight: 900;
+  letter-spacing: 0.3em;
+  color: rgba(180, 20, 20, 0.06);
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 2;
+  white-space: nowrap;
+}
+
+@keyframes doc-melt {
+  0% { transform: translateY(0) skewX(0deg); filter: blur(0px); }
+  25% { transform: translateY(1px) skewX(0.5deg); filter: blur(0.3px); }
+  50% { transform: translateY(-1px) skewX(-0.3deg); filter: blur(0.5px); }
+  75% { transform: translateY(0.5px) skewX(0.2deg); filter: blur(0.2px); }
+  100% { transform: translateY(0) skewX(0deg); filter: blur(0px); }
+}
+
+.doc-trip-distort {
+  animation: doc-melt 3s ease-in-out infinite;
+}
+
+.doc-trip-distort-heavy {
+  animation: doc-melt 1.5s ease-in-out infinite;
+  filter: saturate(1.3);
+}
+
+/* Document map entity pulse */
+@keyframes doc-map-bob {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(-3px); opacity: 0.85; }
+}
+
+.doc-map-pulse {
+  animation: doc-map-bob 2s ease-in-out infinite;
+}
+
+/* Clickable document mention in narrative */
+.doc-narrative-link {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: rgba(139, 0, 0, 0.5);
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.doc-narrative-link:hover {
+  text-decoration-style: solid;
+  text-decoration-color: rgba(139, 0, 0, 0.9);
+  background-color: rgba(245, 240, 225, 0.3);
+}
+
+/* --- PARANOIA VIGNETTE --- */
+@keyframes paranoia-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.55; }
+}
+
+@keyframes paranoia-pulse-severe {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+
+.paranoia-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  box-shadow: inset 0 0 80px 30px rgba(80, 0, 0, 0.35);
+  animation: paranoia-pulse 5s ease-in-out infinite;
+}
+
+.paranoia-vignette-severe {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  box-shadow: inset 0 0 120px 50px rgba(120, 0, 0, 0.5);
+  animation: paranoia-pulse-severe 2.5s ease-in-out infinite;
+}

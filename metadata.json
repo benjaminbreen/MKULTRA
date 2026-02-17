@@ -1,0 +1,7 @@
+{
+  "name": "MKULTRA: Midnight Climax",
+  "description": "A historical, noir-influenced interactive fiction game set in 1954, powered by Gemini. Players assume the role of an unwitting civilian or CIA operative George Hunter White in a procedural narrative about the MKULTRA program.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
